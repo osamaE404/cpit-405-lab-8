@@ -1,0 +1,8 @@
+<?php
+// Student: Osama Gharawi. Student ID: add your ID before submission.
+require_once __DIR__ . '/models/Professor.php';
+$professor = new Professor('Ahmad', 15000.0);
+function escape(string $text): string { return htmlspecialchars($text, ENT_QUOTES, 'UTF-8'); }
+?>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 8: PHP and MariaDB</title><link rel="stylesheet" href="style.css"></head><body><main><h1>Lab 8: PHP and MariaDB</h1><h2>Power function</h2><form id="power-form" action="controllers/power.php" method="post"><label for="base">Base</label><input id="base" name="base" type="number" step="any" value="2" required><label for="exponent">Exponent</label><input id="exponent" name="exponent" type="number" min="-10000" max="10000" value="3" required><p><button>Calculate</button></p></form><p id="power-result" role="status"></p><h2>Person and Professor inheritance</h2><p>Professor extends Person and adds a salary and a teach method.</p><ul><li>getName(): <?= escape($professor->getName()) ?></li><li>speak(): <?= escape($professor->speak()) ?></li><li>teach(): <?= escape($professor->teach()) ?></li><li>Salary: <?= number_format($professor->getSalary(), 2) ?></li></ul><h2>MariaDB databases</h2><button id="load-databases">Run SHOW DATABASES</button><ul id="databases"></ul><p id="database-status" role="status"></p><p><a href="views/products.php">View the database-backed parts catalog</a></p></main><script src="script.js" defer></script></body></html>
